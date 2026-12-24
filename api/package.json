@@ -1,0 +1,19 @@
+{
+  "name": "api",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+"scripts": {
+  "db:reset": "docker cp ../database/schema.sql chifaa_db:/schema.sql && docker exec -i chifaa_db psql -U chifaa -d chifaa_db -q -v ON_ERROR_STOP=1 -f /schema.sql",
+  "seed": "node seed/run.js",
+  "db:fresh": "npm run db:reset && npm run seed"
+},
+  "keywords": [],
+  "type": "commonjs",
+  "dependencies": {
+    "@faker-js/faker": "^10.6.0",
+    "bcryptjs": "^3.0.3",
+    "dotenv": "^18.0.10",
+    "pg": "^8.23.1"
+  }
+}
